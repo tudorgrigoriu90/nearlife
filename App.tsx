@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import AlmanacScreen from './components/AlmanacScreen';
 import OnboardingFlow from './components/OnboardingFlow';
@@ -172,6 +172,10 @@ import { composeRepository } from './lib/offlineRepository';
 import { ExpoPackFiles } from './lib/packFiles';
 import { useOfflinePack } from './components/useOfflinePack';
 import OfflineSection from './components/OfflineSection';
+import ReviewPromptGate from './components/ReviewPromptGate';
+import { reviewSession } from './lib/reviewPrompt';
+import { AsyncStorageReviewPromptStore } from './lib/reviewPromptStore';
+import { openStoreListing, requestInAppReview } from './lib/storeReview';
 import type { HelpKind } from './lib/collection';
 import type { SpeciesContent } from './lib/species/content';
 import type { Species } from './lib/species/types';
@@ -328,6 +332,9 @@ const NOTE_PHOTOS = new ExpoNotePhotoFiles();
 const NAME_TRAINER_STORE = new AsyncStorageNameTrainerStore();
 // "Show me" (T-390): the kinds of species the app shows and notifies about.
 const INTERESTS_STORE = new AsyncStorageInterestsStore();
+// The rating prompt (T-399): its counters on the phone, and at most one ask per run.
+const REVIEW_PROMPT_STORE = new AsyncStorageReviewPromptStore();
+const REVIEW_SESSION = reviewSession();
 
 // Moving home county once a year (T-349); null without a backend.
 let homeMoveGatewayInstance: SupabaseHomeMoveGateway | undefined;
@@ -1012,11 +1019,12 @@ export default function App() {
       ]);
     }
     // What the phone keeps besides the collection and consent (T-280 · review B-18).
-    const [quizAttempts, recognizedIds, travelLog, onboardingRecord] = await Promise.all([
+    const [quizAttempts, recognizedIds, travelLog, onboardingRecord, reviewPrompt] = await Promise.all([
       QUIZ_ATTEMPTS.load().catch(() => null),
       RECOGNIZED_STORE.load().catch(() => new Set<string>()),
       TRAVEL_STORE.load().catch(() => null),
       ONBOARDING_STORE.load().catch(() => null),
+      REVIEW_PROMPT_STORE.load(),
     ]);
     const device = {
       quizAttempts,
@@ -1033,6 +1041,7 @@ export default function App() {
       notes: fieldNotes.notes,
       nameTrainer: nameTrainer.state,
       interests,
+      reviewPrompt,
     };
     const bundle = buildDataExport({
       exportedAt: new Date().toISOString(),
@@ -1518,6 +1527,7 @@ export default function App() {
       <>
         <SettingsScreen
           locale={locale}
+          onRateApp={Platform.OS === 'android' && !restricted ? () => void openStoreListing() : undefined}
           consent={consent}
           restricted={restricted}
           dualLanguage={dualLanguage}
@@ -1810,6 +1820,15 @@ export default function App() {
           </View>
         ) : null}
       </BannerStack>
+      {/* Asks a settled user for a Play rating, from This Week only (T-399 · invariant 4). */}
+      {tab === 'thisWeek' && !restricted ? (
+        <ReviewPromptGate
+          store={REVIEW_PROMPT_STORE}
+          collected={spottedIds(collection.records).size}
+          request={requestInAppReview}
+          session={REVIEW_SESSION}
+        />
+      ) : null}
       <View style={styles.screen}>
         {tab === 'thisWeek' ? (
           <ThisWeekScreen

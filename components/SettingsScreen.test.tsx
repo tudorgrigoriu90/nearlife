@@ -33,6 +33,15 @@ describe('SettingsScreen', () => {
     expect(h.onExportData).toHaveBeenCalledTimes(1);
   });
 
+  it('lets the user rate Nearby on Google Play, where the app offers it (T-399)', async () => {
+    await render(<SettingsScreen {...renderSettings()} />);
+    expect(screen.queryByText(tr('rate.entry'))).toBeNull();
+    const onRateApp = jest.fn();
+    await render(<SettingsScreen {...renderSettings()} onRateApp={onRateApp} />);
+    fireEvent.press(screen.getByText(tr('rate.entry')));
+    expect(onRateApp).toHaveBeenCalledTimes(1);
+  });
+
   it('offers the access code entry only with a backend to check it (T-237)', async () => {
     await render(<SettingsScreen {...renderSettings()} />);
     expect(screen.queryByText(tr('settings.accessCode'))).toBeNull();

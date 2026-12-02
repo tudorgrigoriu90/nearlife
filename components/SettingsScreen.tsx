@@ -52,6 +52,7 @@ export default function SettingsScreen({
   onSetHomeCounty,
   onOpenAccessCode,
   onOpenFamily,
+  onRateApp,
   onOpenStore,
   onOpenCounties,
   onDeleteAccount,
@@ -93,6 +94,8 @@ export default function SettingsScreen({
   onOpenAccessCode?: () => void;
   /** Open the Family screen (T-103): join with a code, or manage your family. */
   onOpenFamily?: () => void;
+  /** Opens Nearby's page in the store to leave a rating (T-399); absent where there is none. */
+  onRateApp?: () => void;
   /** Open the Store (T-085): buy or restore the Full Game / Family. */
   onOpenStore?: () => void;
   /** Open the Counties screen (T-105). */
@@ -273,6 +276,18 @@ export default function SettingsScreen({
           <>
             <Text style={styles.sectionLabel}>{tr('offline.section')}</Text>
             {offlineSection}
+          </>
+        ) : null}
+
+        {onRateApp ? (
+          <>
+            <Text style={styles.sectionLabel}>{tr('rate.section')}</Text>
+            <View style={styles.card}>
+              <Pressable onPress={onRateApp} accessibilityRole="link" style={styles.row}>
+                <Text style={styles.rowLabel}>{tr('rate.entry')}</Text>
+                <Text style={styles.chevron}>↗</Text>
+              </Pressable>
+            </View>
           </>
         ) : null}
 

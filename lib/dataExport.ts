@@ -65,6 +65,8 @@ export interface DeviceExport {
   nameTrainer?: Record<string, unknown>;
   /** "Show me" (T-390): the kinds of species shown; null = everything. */
   interests?: string[] | null;
+  /** The rating prompt's counters (T-399): first day, recent days the app was opened, when asked. */
+  reviewPrompt?: unknown;
 }
 
 type Unavailable = 'purchases' | 'household' | 'server';

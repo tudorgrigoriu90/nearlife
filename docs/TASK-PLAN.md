@@ -5606,6 +5606,19 @@ document until it is started, when it takes the next free `T-###`.
     10 000 / 10,000.
   - ✅ Tests: 2 (each caption has its shot; no "just nu").
 
+- **T-399 · Ask settled users for a Play rating** — *Claude · S · `DONE` · deps: T-085*
+  - Director, 2026-12-02: a reminder to rate the app, inside the app.
+  - ✅ `lib/reviewPrompt.ts`: Nearby asks only a settled user: installed a week, opened on 5
+    separate days, 3 species collected; again only after 120 days, and at most 3 times ever. Play's
+    own sheet (`expo-store-review`, the official Expo wrapper of Play's In-App Review API; the only
+    way to show it) decides whether it really appears and never says whether the user rated.
+  - ✅ It is asked from This Week only, 1.5 s after the screen settles, at most once per run, and
+    never for the under-13 path (invariant 4: collect, catch success and help stay clean).
+  - ✅ The counters live on the phone (`nearby.reviewPrompt.v1`): erased with the account and
+    listed in the data export. Nothing is sent anywhere.
+  - ✅ Settings › "Gillar du Nearby?" › "Betygsätt Nearby på Google Play" opens the app's Play page
+    any time (Android, not the under-13 path).
+  - Needs a new native build (a new native module). Tests: 26.
 - **T-400 · New advisories in the build tools** — *Claude · XS · `DONE` · deps: T-109*
   - Advisories published after 2026-11-27 failed the audit gate: cross-spawn (critical, Windows
     only), ws, brace-expansion, js-yaml and zod, all in build and test tooling (eslint, Metro, Jest,
