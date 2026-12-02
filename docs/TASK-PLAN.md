@@ -5606,6 +5606,15 @@ document until it is started, when it takes the next free `T-###`.
     10 000 / 10,000.
   - ✅ Tests: 2 (each caption has its shot; no "just nu").
 
+- **T-400 · New advisories in the build tools** — *Claude · XS · `DONE` · deps: T-109*
+  - Advisories published after 2026-11-27 failed the audit gate: cross-spawn (critical, Windows
+    only), ws, brace-expansion, js-yaml and zod, all in build and test tooling (eslint, Metro, Jest,
+    the Expo CLI), none in the app bundle.
+  - ✅ `npm audit fix` (patch releases within the existing ranges: Expo 57.0.34, typescript-eslint
+    8.74, cross-spawn 7.1.2, ws 7.5.14) and an override `ws@8` → 8.23.1, where npm's fix stopped.
+    The Expo CLI's tunnel now pulls in `2g` (a logging library by an Expo maintainer).
+  - ✅ Audit gate clean; verify and the pipeline tests green.
+
 > **Maintenance automation (v2, Director 2026-11-21).** Two kinds of automation. **GitHub Actions**
 > do the fixed, repeatable checks and open an issue labelled `automation` when something needs
 > attention (T-375 to T-377, T-379, T-380, T-383). **Claude scheduled tasks** (a fresh Claude Code
