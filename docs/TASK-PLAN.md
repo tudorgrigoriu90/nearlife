@@ -5628,6 +5628,26 @@ document until it is started, when it takes the next free `T-###`.
     The Expo CLI's tunnel now pulls in `2g` (a logging library by an Expo maintainer).
   - ✅ Audit gate clean; verify and the pipeline tests green.
 
+- **T-401 · Tell users when a new version is on Google Play** — *Claude · S · `DONE` · deps: T-399*
+  - Director, 2026-12-02: an automatic reminder to update the app.
+  - ✅ When the app starts, it asks Google Play's in-app update service whether a newer build is
+    live: nothing to publish or keep in step on our side. A banner says "En ny version av Nearby
+    finns." with "Uppdatera" and "Inte nu".
+  - ✅ "Uppdatera" starts Play's full-screen update (IMMEDIATE): Play downloads, installs and
+    restarts only once the user agrees. Play's flexible flow is not used because the wrapper
+    restarts the app by itself when the download ends, which could cut into a catch. If Play
+    cannot start the update, Nearby's Play page opens.
+  - ✅ "Inte nu" hides that version for good (`nearby.updateDismissed.v1`, erased with the account,
+    in the data export); a newer version shows again. Android only; nothing for sideloaded or
+    development builds, which Play does not know.
+  - New dependency: `expo-in-app-updates` 0.12.0, pinned (MIT, a thin Expo module over Google's
+    Play Core app-update 2.1.0). 0.13 needs Expo SDK 58; move to it with the SDK upgrade. Its
+    build hooks and Kotlin APIs were checked against SDK 57, but CI builds only the JS bundle,
+    so the first EAS build is the real native check.
+  - Director: in-app updates only work for an install from Play. Test with Play's internal app
+    sharing or the testing track: install a build, upload a higher one, open the app.
+  - Tests: 15.
+
 > **Maintenance automation (v2, Director 2026-11-21).** Two kinds of automation. **GitHub Actions**
 > do the fixed, repeatable checks and open an issue labelled `automation` when something needs
 > attention (T-375 to T-377, T-379, T-380, T-383). **Claude scheduled tasks** (a fresh Claude Code

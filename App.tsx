@@ -173,6 +173,9 @@ import { ExpoPackFiles } from './lib/packFiles';
 import { useOfflinePack } from './components/useOfflinePack';
 import OfflineSection from './components/OfflineSection';
 import ReviewPromptGate from './components/ReviewPromptGate';
+import { useAppUpdate } from './components/useAppUpdate';
+import { checkPlayUpdate, startPlayUpdate } from './lib/appUpdate';
+import { AsyncStorageUpdateDismissStore } from './lib/updateDismissStore';
 import { reviewSession } from './lib/reviewPrompt';
 import { AsyncStorageReviewPromptStore } from './lib/reviewPromptStore';
 import { openStoreListing, requestInAppReview } from './lib/storeReview';
@@ -335,6 +338,14 @@ const INTERESTS_STORE = new AsyncStorageInterestsStore();
 // The rating prompt (T-399): its counters on the phone, and at most one ask per run.
 const REVIEW_PROMPT_STORE = new AsyncStorageReviewPromptStore();
 const REVIEW_SESSION = reviewSession();
+// "A new version is available" (T-401): the Play version the user said "Not now" to.
+const UPDATE_DISMISS_STORE = new AsyncStorageUpdateDismissStore();
+const APP_UPDATE_DEPS = {
+  check: checkPlayUpdate,
+  start: startPlayUpdate,
+  openStore: openStoreListing,
+  store: UPDATE_DISMISS_STORE,
+};
 
 // Moving home county once a year (T-349); null without a backend.
 let homeMoveGatewayInstance: SupabaseHomeMoveGateway | undefined;
@@ -487,6 +498,7 @@ export default function App() {
   const motherTongue = useMemo(() => motherTongueOffer(deviceLanguageTags()), []);
   const notifChoices = useNotifPrefs(notifPrefsGateway(), consent.notifications);
   const interestsChoice = useInterests(INTERESTS_STORE, notifChoices);
+  const appUpdate = useAppUpdate(APP_UPDATE_DEPS);
   const interests = interestsChoice.interests;
   const fieldNotes = useFieldNotes(FIELD_NOTES_STORE, NOTE_PHOTOS);
   const nameTrainer = useNameTrainer(NAME_TRAINER_STORE);
@@ -1019,12 +1031,13 @@ export default function App() {
       ]);
     }
     // What the phone keeps besides the collection and consent (T-280 · review B-18).
-    const [quizAttempts, recognizedIds, travelLog, onboardingRecord, reviewPrompt] = await Promise.all([
+    const [quizAttempts, recognizedIds, travelLog, onboardingRecord, reviewPrompt, updateDismissed] = await Promise.all([
       QUIZ_ATTEMPTS.load().catch(() => null),
       RECOGNIZED_STORE.load().catch(() => new Set<string>()),
       TRAVEL_STORE.load().catch(() => null),
       ONBOARDING_STORE.load().catch(() => null),
       REVIEW_PROMPT_STORE.load(),
+      UPDATE_DISMISS_STORE.load(),
     ]);
     const device = {
       quizAttempts,
@@ -1042,6 +1055,7 @@ export default function App() {
       nameTrainer: nameTrainer.state,
       interests,
       reviewPrompt,
+      updateDismissed,
     };
     const bundle = buildDataExport({
       exportedAt: new Date().toISOString(),
@@ -1787,6 +1801,19 @@ export default function App() {
   return (
     <View style={styles.root}>
       <BannerStack>
+        {appUpdate.visible ? (
+          <View style={styles.previewBanner} accessibilityLiveRegion="polite">
+            <Text style={styles.previewText}>{tr('update.banner')}</Text>
+            <View style={styles.updateActions}>
+              <Pressable onPress={() => void appUpdate.update()} accessibilityRole="button">
+                <Text style={[styles.previewText, styles.previewAction]}>{tr('update.action')}</Text>
+              </Pressable>
+              <Pressable onPress={appUpdate.dismiss} accessibilityRole="button">
+                <Text style={[styles.previewText, styles.previewLink]}>{tr('update.later')}</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
         {connectivity.offline && usablePack ? (
           <View style={styles.previewBanner} accessibilityLiveRegion="polite">
             <Text style={styles.previewText}>
@@ -1939,6 +1966,7 @@ const styles = StyleSheet.create({
   previewText: { fontSize: 12, color: '#7a5a1f', textAlign: 'center' },
   previewAction: { marginTop: 4, fontWeight: '700', textDecorationLine: 'underline' },
   previewLink: { marginTop: 4, fontWeight: '700', textDecorationLine: 'underline' },
+  updateActions: { flexDirection: 'row', justifyContent: 'center', gap: 24 },
   tabBar: {
     flexDirection: 'row',
     borderTopWidth: StyleSheet.hairlineWidth,

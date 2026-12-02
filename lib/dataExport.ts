@@ -67,6 +67,8 @@ export interface DeviceExport {
   interests?: string[] | null;
   /** The rating prompt's counters (T-399): first day, recent days the app was opened, when asked. */
   reviewPrompt?: unknown;
+  /** The app version the user said "Not now" to (T-401). */
+  updateDismissed?: string | null;
 }
 
 type Unavailable = 'purchases' | 'household' | 'server';

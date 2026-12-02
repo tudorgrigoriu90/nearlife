@@ -17,6 +17,7 @@ import { KRONOBERG_SPECIES } from './lib/species/kronoberg';
 import { commonNameFor } from './lib/species/localized';
 import { thisWeek } from './lib/thisWeek';
 import { monthOf } from './lib/season';
+import { checkPlayUpdate, startPlayUpdate } from './lib/appUpdate';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -49,6 +50,12 @@ jest.mock('./lib/permissions', () => ({
 let tapListener: ((speciesId: string) => void) | null = null;
 
 // Account deletion talks to Supabase; stub the network half so the app-side reset can be tested.
+// T-401: Play's update service, faked; one test offers a newer version.
+jest.mock('./lib/appUpdate', () => ({
+  ...jest.requireActual('./lib/appUpdate'),
+  checkPlayUpdate: jest.fn(async () => ({ available: false, version: null })),
+  startPlayUpdate: jest.fn(async () => true),
+}));
 jest.mock('./lib/supabase', () => ({
   getSupabase: () => ({}),
   ensureAnonymousSession: jest.fn(async () => 'user-1'),
@@ -587,6 +594,33 @@ describe('App', () => {
 
 // T-296 · review B-24, B-39: a notification tap opens the species card in front of whatever is
 // open; a minigame, the catch tip after it, a sign-in and the delete confirmation finish first.
+describe('a newer version on Google Play (T-401)', () => {
+  it(
+    'offers the update in a banner; "Not now" hides that version for good',
+    async () => {
+      (checkPlayUpdate as jest.Mock).mockResolvedValueOnce({ available: true, version: '42' });
+      await completeOnboarding();
+      expect(await screen.findByText(tr('update.banner'))).toBeTruthy();
+      await press(tr('update.later'));
+      expect(screen.queryByText(tr('update.banner'))).toBeNull();
+      expect(await AsyncStorage.getItem('nearby.updateDismissed.v1')).toBe('42');
+    },
+    FLOW_TIMEOUT,
+  );
+
+  it(
+    "hands over to Play's update from the banner",
+    async () => {
+      (checkPlayUpdate as jest.Mock).mockResolvedValueOnce({ available: true, version: '42' });
+      await completeOnboarding();
+      await press(tr('update.action'));
+      expect(startPlayUpdate).toHaveBeenCalledTimes(1);
+      expect(screen.queryByText(tr('update.banner'))).toBeNull();
+    },
+    FLOW_TIMEOUT,
+  );
+});
+
 describe('notification tap over an open screen', () => {
   const moose = KRONOBERG_SPECIES.find((s) => s.id === 'moose')!;
   const mooseName = () => commonNameFor(moose, 'en');
