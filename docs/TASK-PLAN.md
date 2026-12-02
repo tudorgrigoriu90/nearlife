@@ -5648,6 +5648,17 @@ document until it is started, when it takes the next free `T-###`.
     sharing or the testing track: install a build, upload a higher one, open the app.
   - Tests: 15.
 
+- **T-402 · Social media graphics, at public addresses** — *Claude · XS · `DONE` · deps: T-398*
+  - Director, 2026-12-02: graphics for Facebook (a group post, the Nearby page) and Instagram, in
+    Swedish, reachable by a public link so Metricool can publish them.
+  - ✅ `docs/launch/social/`: feed 4:5 "Vad är aktivt i naturen nära dig den här säsongen?",
+    feed 4:5 "Svensk natur, på ditt eget språk" (Arabic, Persian, Ukrainian, Romanian, English
+    lines), story 9:16 "Fridlysta arter i ditt län", a 1:1 group post, the page cover (1640×924)
+    and profile picture (720×720). Built from the real store screenshots and the app's greens;
+    honest copy ("aktiva … den här säsongen"), no "just nu". The repository is public, so each
+    file's raw.githubusercontent.com address is the link Metricool fetches.
+  - Director: have a native speaker check the Arabic, Persian and Ukrainian lines before paid use.
+
 > **Maintenance automation (v2, Director 2026-11-21).** Two kinds of automation. **GitHub Actions**
 > do the fixed, repeatable checks and open an issue labelled `automation` when something needs
 > attention (T-375 to T-377, T-379, T-380, T-383). **Claude scheduled tasks** (a fresh Claude Code
