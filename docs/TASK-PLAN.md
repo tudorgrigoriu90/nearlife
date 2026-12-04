@@ -5669,6 +5669,9 @@ document until it is started, when it takes the next free `T-###`.
   - ✅ DATA-SOURCING-LICENSING.md records the request and the rule never to suggest SLU endorsement.
   - Tests: 1.
 
+- **T-404 · Token economy rule in CLAUDE.md** — *Claude · XS · `DONE` · deps: —*
+  - ✅ Director, 2026-12-04: optional extras only after asking; short answers. Added to CLAUDE.md.
+
 > **Maintenance automation (v2, Director 2026-11-21).** Two kinds of automation. **GitHub Actions**
 > do the fixed, repeatable checks and open an issue labelled `automation` when something needs
 > attention (T-375 to T-377, T-379, T-380, T-383). **Claude scheduled tasks** (a fresh Claude Code

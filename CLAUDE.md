@@ -18,6 +18,13 @@ instruction wins for that task only — the defaults below resume afterward.
   [docs/TASK-PLAN.md](docs/TASK-PLAN.md).
 - **Claude** — all build work: code, schema, pipeline, content, UI, tests, docs.
 
+## Token economy (Director, 2026-12-04)
+- Do only what was asked. Optional extras (reply drafts, follow-up emails, extra graphics,
+  reminders, nice-to-have research, anything with little impact or that the Director can easily do
+  alone) are offered in one line and done only after a yes.
+- Keep answers short. Reply in the Director's language (often Romanian).
+- No extra verification or re-reading beyond what correctness needs; the quality gate still applies.
+
 ## The task plan is the backlog
 - [docs/TASK-PLAN.md](docs/TASK-PLAN.md) is the source of truth for what to build and in what
   order. Work top-to-bottom by phase; respect the 🚦 validation gate — **no Phase 2 work
