@@ -366,6 +366,7 @@ export default function SettingsScreen({
           <Text style={[styles.attribution, styles.rowBorder]}>{tr('attribution.wikipedia')}</Text>
           <Text style={[styles.attribution, styles.rowBorder]}>{tr('attribution.wikidata')}</Text>
           <Text style={[styles.attribution, styles.rowBorder]}>{tr('attribution.redlistSe')}</Text>
+          <Text style={[styles.attribution, styles.rowBorder]}>{tr('attribution.sos')}</Text>
           <Text style={[styles.attribution, styles.rowBorder]}>{tr('attribution.photos')}</Text>
           <Text style={[styles.attribution, styles.rowBorder]}>{tr('attribution.naturalEarth')}</Text>
         </View>

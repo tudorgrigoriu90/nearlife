@@ -357,6 +357,8 @@ export const en = {
   'attribution.wikipedia': 'Species facts: Wikipedia contributors, CC BY-SA 4.0; some machine-translated.',
   'attribution.wikidata': 'Names and threat status: Wikidata (CC0).',
   'attribution.redlistSe': 'Threat status in Sweden: the Swedish Red List 2025, SLU Artdatabanken (CC0).',
+  'attribution.sos':
+    'Species observations: Artportalen, the Bird Ringing Centre in Sweden (NRM), the Swedish National Forest Inventory, eBird and other datasets, via GBIF.org. Nearby uses open data from SLU Artdatabanken\'s Species Observation System according to the licence terms for these data. Nearby has no formal collaboration with SLU; SLU Artdatabanken is not involved in, and does not support, the app or its business model. Data source: Species Observation System / SLU Artdatabanken.',
   'attribution.photos': 'Photos and bird song: Wikimedia Commons and iNaturalist contributors, each under the licence shown with it.',
   'attribution.naturalEarth': 'County borders: Natural Earth (public domain).',
   'settings.about': 'Nearby {version}',
@@ -963,6 +965,8 @@ export const sv: Catalog = {
   'attribution.wikipedia': 'Artfakta: Wikipedias bidragsgivare, CC BY-SA 4.0; en del maskinöversatt.',
   'attribution.wikidata': 'Namn och hotstatus: Wikidata (CC0).',
   'attribution.redlistSe': 'Hotstatus i Sverige: Rödlistan 2025, SLU Artdatabanken (CC0).',
+  'attribution.sos':
+    'Artobservationer: Artportalen, Ringmärkningscentralen (NRM), Riksskogstaxeringen, eBird och andra dataset, via GBIF.org. Nearby använder öppna data från SLU Artdatabankens Species Observation System enligt licensvillkoren för dessa data. Nearby har inget formellt samarbete med SLU; SLU Artdatabanken är inte involverat i, och stöder inte, appen eller dess affärsmodell. Datakälla: Species Observation System / SLU Artdatabanken.',
   'attribution.photos': 'Foton och fågelsång: bidragsgivare på Wikimedia Commons och iNaturalist, var och en under licensen som visas med den.',
   'attribution.naturalEarth': 'Länsgränser: Natural Earth (public domain).',
   'settings.about': 'Nearby {version}',

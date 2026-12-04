@@ -5659,6 +5659,16 @@ document until it is started, when it takes the next free `T-###`.
     file's raw.githubusercontent.com address is the link Metricool fetches.
   - Director: have a native speaker check the Arabic, Persian and Ukrainian lines before paid use.
 
+- **T-403 · Credit SLU's Species Observation System, as SLU asked** — *Claude · XS · `DONE` · deps: T-276*
+  - SLU Artdatabanken (email to the Director, 2026-12-04): apps using its open observation data
+    must state the source, "Species Observation System / SLU Artdatabanken", and that SLU is not
+    involved. Nearby reads it through GBIF: Artportalen is about 71% of the Swedish records.
+  - ✅ Settings › data sources: the main datasets (Artportalen, the Bird Ringing Centre, the National
+    Forest Inventory, eBird), the data source line, and that Nearby has no formal collaboration
+    with SLU and SLU does not support the app or its business model (sv, en).
+  - ✅ DATA-SOURCING-LICENSING.md records the request and the rule never to suggest SLU endorsement.
+  - Tests: 1.
+
 > **Maintenance automation (v2, Director 2026-11-21).** Two kinds of automation. **GitHub Actions**
 > do the fixed, repeatable checks and open an issue labelled `automation` when something needs
 > attention (T-375 to T-377, T-379, T-380, T-383). **Claude scheduled tasks** (a fresh Claude Code

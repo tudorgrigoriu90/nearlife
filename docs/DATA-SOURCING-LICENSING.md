@@ -207,6 +207,14 @@ threat content — **no blocking dependency on eBird or the IUCN API.** That is 
 - "Text: Wikipedia · CC BY-SA 4.0" under every fact, linking to its article (T-276).
 - IUCN attribution *if* the API is used.
 - "Swedish Red List (SLU Artdatabanken)" on the card's Swedish threat line (T-332).
+- Species Observation System credit in Settings (T-403). Artportalen, SLU Artdatabanken's dataset
+  on GBIF (CC0), holds about 71% of the Swedish occurrence records (GBIF, 2026-12-04), followed by
+  the Bird Ringing Centre in Sweden (NRM), the Swedish National Forest Inventory and eBird. CC0
+  needs no credit, but SLU Artdatabanken asked (email to the Director, 2026-12-04) that apps using
+  its open observation data state the source and that SLU is not involved. Settings carries their
+  wording: the data source "Species Observation System / SLU Artdatabanken", the main datasets, and
+  that Nearby has no formal collaboration with SLU and SLU does not support the app or its business
+  model. Never present Nearby as endorsed by or made with SLU.
 
 ## Open actions
 - [ ] Enforce CC0/CC-BY-only filter in GBIF pipeline; verify no NC data leaks in.

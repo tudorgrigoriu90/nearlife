@@ -42,6 +42,14 @@ describe('SettingsScreen', () => {
     expect(onRateApp).toHaveBeenCalledTimes(1);
   });
 
+  it('credits the Species Observation System and says SLU does not back the app (T-403)', async () => {
+    await render(<SettingsScreen {...renderSettings()} />);
+    const credit = screen.getByText(tr('attribution.sos'));
+    expect(credit).toBeTruthy();
+    expect(tr('attribution.sos')).toContain('Species Observation System / SLU Artdatabanken');
+    expect(tr('attribution.sos')).toContain('does not support');
+  });
+
   it('offers the access code entry only with a backend to check it (T-237)', async () => {
     await render(<SettingsScreen {...renderSettings()} />);
     expect(screen.queryByText(tr('settings.accessCode'))).toBeNull();
