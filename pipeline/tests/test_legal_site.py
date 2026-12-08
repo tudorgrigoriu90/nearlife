@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from legal_site import DELETE_ACCOUNT, PRIVACY_POLICY, build, md_to_html, page
+from legal_site import DELETE_ACCOUNT, PRIVACY_POLICY, TERMS_OF_SERVICE, build, md_to_html, page
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -57,18 +57,19 @@ def test_page_is_a_complete_document():
     assert "<title>Nearby privacy</title>" in html
 
 
-@pytest.mark.parametrize("source", [PRIVACY_POLICY, DELETE_ACCOUNT])
+@pytest.mark.parametrize("source", [PRIVACY_POLICY, DELETE_ACCOUNT, TERMS_OF_SERVICE])
 def test_published_sources_have_no_placeholders(source):
     html = md_to_html((ROOT / source).read_text(encoding="utf-8"))
-    for leftover in ["[date", "[legal entity", "[privacy contact", "[postal address", "DRAFT", "🆕", "PUBLISHED (T-095)"]:
+    for leftover in ["[date", "[legal entity", "[privacy contact", "[postal address", "DRAFT", "🆕", "PUBLISHED (T-095)", "PUBLISHED (T-405)", "Not yet legally reviewed"]:
         assert leftover not in html
 
 
-def test_build_writes_both_pages(tmp_path):
+def test_build_writes_all_pages(tmp_path):
     written = build(tmp_path)
     assert sorted(p.relative_to(tmp_path).as_posix() for p in written) == [
         "nearby/delete-account/index.html",
         "nearby/privacy/index.html",
+        "nearby/terms/index.html",
     ]
     privacy = (tmp_path / "nearby/privacy/index.html").read_text(encoding="utf-8")
     assert "Tudor Grigoriu" in privacy and "info@nytta-ai.se" in privacy
@@ -76,3 +77,7 @@ def test_build_writes_both_pages(tmp_path):
     assert "19900520" not in privacy
     deletion = (tmp_path / "nearby/delete-account/index.html").read_text(encoding="utf-8")
     assert "Delete account &amp; data" in deletion and "Radera konto och data" in deletion
+    terms = (tmp_path / "nearby/terms/index.html").read_text(encoding="utf-8")
+    assert "<title>Nearby – Terms of Service</title>" in terms
+    assert '<a href="https://nytta-ai.se/nearby/privacy/">' in terms and "allemansrätten" in terms
+    assert "19900520" not in terms

@@ -1,4 +1,4 @@
-"""Build the public privacy-policy and account-deletion pages (T-095, T-097).
+"""Build the public privacy-policy, account-deletion and terms pages (T-095, T-097, T-405).
 
 Google Play needs both at stable public URLs. They are published on the Director's own site
 (nytta-ai.se, GitHub Pages) under /nearby/, built from docs/legal so the pages never drift from the
@@ -22,10 +22,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PRIVACY_POLICY = "docs/legal/PRIVACY-POLICY.md"
 DELETE_ACCOUNT = "docs/legal/DELETE-ACCOUNT.md"
+TERMS_OF_SERVICE = "docs/legal/TERMS-OF-SERVICE.md"
 
 PAGES = [
     (PRIVACY_POLICY, "nearby/privacy/index.html", "Nearby – Privacy Policy", "en"),
     (DELETE_ACCOUNT, "nearby/delete-account/index.html", "Nearby – Delete your account", "en"),
+    (TERMS_OF_SERVICE, "nearby/terms/index.html", "Nearby – Terms of Service", "en"),
 ]
 
 _LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
