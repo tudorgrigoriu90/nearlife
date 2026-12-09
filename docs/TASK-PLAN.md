@@ -5679,6 +5679,15 @@ document until it is started, when it takes the next free `T-###`.
   - Director: have it legally reviewed; any change is republished at the same URL.
   - Tests: 1 updated, placeholder check extended to the new source.
 
+- **T-406 · "Keep notifications coming" tip (Android app hibernation)** — *Claude · S · `DONE` · deps: T-401*
+  - ✅ Director, 2026-12-09: Android pauses unused apps ("Manage app if unused") and their
+    notifications stop. A one-time card at the top of This Week (Android, notifications on, not the
+    under-13 path) shows the setting switched off (assets/tips/manage-app-if-unused.png), opens the
+    app's settings page, and closes for good either way. Flag `nearby.hibernationTipDismissed.v1`:
+    erased with the account, listed in the data export.
+  - Director: reaches users with the next production build.
+  - Tests: 7 new (rule, store, hook, card).
+
 > **Maintenance automation (v2, Director 2026-11-21).** Two kinds of automation. **GitHub Actions**
 > do the fixed, repeatable checks and open an issue labelled `automation` when something needs
 > attention (T-375 to T-377, T-379, T-380, T-383). **Claude scheduled tasks** (a fresh Claude Code

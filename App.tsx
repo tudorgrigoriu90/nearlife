@@ -174,6 +174,9 @@ import { useOfflinePack } from './components/useOfflinePack';
 import OfflineSection from './components/OfflineSection';
 import ReviewPromptGate from './components/ReviewPromptGate';
 import { useAppUpdate } from './components/useAppUpdate';
+import HibernationTip from './components/HibernationTip';
+import { useHibernationTip } from './components/useHibernationTip';
+import { AsyncStorageHibernationTipStore } from './lib/hibernationTip';
 import { checkPlayUpdate, startPlayUpdate } from './lib/appUpdate';
 import { AsyncStorageUpdateDismissStore } from './lib/updateDismissStore';
 import { reviewSession } from './lib/reviewPrompt';
@@ -337,6 +340,7 @@ const NAME_TRAINER_STORE = new AsyncStorageNameTrainerStore();
 const INTERESTS_STORE = new AsyncStorageInterestsStore();
 // The rating prompt (T-399): its counters on the phone, and at most one ask per run.
 const REVIEW_PROMPT_STORE = new AsyncStorageReviewPromptStore();
+const HIBERNATION_TIP_STORE = new AsyncStorageHibernationTipStore();
 const REVIEW_SESSION = reviewSession();
 // "A new version is available" (T-401): the Play version the user said "Not now" to.
 const UPDATE_DISMISS_STORE = new AsyncStorageUpdateDismissStore();
@@ -499,6 +503,10 @@ export default function App() {
   const notifChoices = useNotifPrefs(notifPrefsGateway(), consent.notifications);
   const interestsChoice = useInterests(INTERESTS_STORE, notifChoices);
   const appUpdate = useAppUpdate(APP_UPDATE_DEPS);
+  const hibernationTip = useHibernationTip(HIBERNATION_TIP_STORE, {
+    platform: Platform.OS,
+    notificationsOn: consent.notifications,
+  });
   const interests = interestsChoice.interests;
   const fieldNotes = useFieldNotes(FIELD_NOTES_STORE, NOTE_PHOTOS);
   const nameTrainer = useNameTrainer(NAME_TRAINER_STORE);
@@ -1031,13 +1039,14 @@ export default function App() {
       ]);
     }
     // What the phone keeps besides the collection and consent (T-280 · review B-18).
-    const [quizAttempts, recognizedIds, travelLog, onboardingRecord, reviewPrompt, updateDismissed] = await Promise.all([
+    const [quizAttempts, recognizedIds, travelLog, onboardingRecord, reviewPrompt, updateDismissed, hibernationTipClosed] = await Promise.all([
       QUIZ_ATTEMPTS.load().catch(() => null),
       RECOGNIZED_STORE.load().catch(() => new Set<string>()),
       TRAVEL_STORE.load().catch(() => null),
       ONBOARDING_STORE.load().catch(() => null),
       REVIEW_PROMPT_STORE.load(),
       UPDATE_DISMISS_STORE.load(),
+      HIBERNATION_TIP_STORE.load(),
     ]);
     const device = {
       quizAttempts,
@@ -1056,6 +1065,7 @@ export default function App() {
       interests,
       reviewPrompt,
       updateDismissed,
+      hibernationTipClosed,
     };
     const bundle = buildDataExport({
       exportedAt: new Date().toISOString(),
@@ -1854,6 +1864,14 @@ export default function App() {
           collected={spottedIds(collection.records).size}
           request={requestInAppReview}
           session={REVIEW_SESSION}
+        />
+      ) : null}
+      {/* Keeps notifications coming on Android: a one-time tip on This Week (T-406). */}
+      {tab === 'thisWeek' && !restricted && hibernationTip.visible ? (
+        <HibernationTip
+          locale={locale}
+          onOpenSettings={() => void hibernationTip.openSettings()}
+          onClose={hibernationTip.dismiss}
         />
       ) : null}
       <View style={styles.screen}>

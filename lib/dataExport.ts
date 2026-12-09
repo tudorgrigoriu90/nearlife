@@ -69,6 +69,8 @@ export interface DeviceExport {
   reviewPrompt?: unknown;
   /** The app version the user said "Not now" to (T-401). */
   updateDismissed?: string | null;
+  /** Whether the "keep notifications coming" tip was closed (T-406). */
+  hibernationTipClosed?: boolean;
 }
 
 type Unavailable = 'purchases' | 'household' | 'server';
