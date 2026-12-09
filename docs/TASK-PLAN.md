@@ -5688,6 +5688,13 @@ document until it is started, when it takes the next free `T-###`.
   - Director: reaches users with the next production build.
   - Tests: 7 new (rule, store, hook, card).
 
+- **T-407 · Close the glob / minimatch advisories** — *Claude · XS · `DONE` · deps: T-400*
+  - ✅ Director, 2026-12-09: GitHub flagged glob ≤14.0.5 and minimatch ≤11.0.9 (build-time, via
+    @expo/config, @expo/fingerprint, @sentry/bundler-plugins). Overrides pin glob 13–14 → 14.0.7 and
+    minimatch 10–11 → 11.0.12; `expo config` still resolves.
+  - Left open: glob 7.2.3 (moderate, Jest only, no 7.x fix; goes with a Jest major) and image-size
+    (high, already accepted in audit-accepted.json until an Expo SDK upgrade).
+
 > **Maintenance automation (v2, Director 2026-11-21).** Two kinds of automation. **GitHub Actions**
 > do the fixed, repeatable checks and open an issue labelled `automation` when something needs
 > attention (T-375 to T-377, T-379, T-380, T-383). **Claude scheduled tasks** (a fresh Claude Code
